@@ -614,7 +614,7 @@
               <span id="play-label">Play “Subhanallah”</span>
             </button>
             <p id="audio-hint" class="text-[11px] text-[#9c727e] leading-snug max-w-[260px]">
-              Drop <code class="bg-rose-50 px-1 rounded">subhanallah.mp3</code> next to this file, or pick an MP3 in <strong>Edit</strong>.
+              Tap anywhere to play our song 🎶
             </p>
           </div>
         </div>
@@ -1058,13 +1058,27 @@ Thank you for your patience across the time zones, for every laugh on late night
       chimeInterval = setInterval(() => {
         playChimeNote(chimeNotes[chimeIdx++ % chimeNotes.length]);
       }, 950);
-      audioHint.innerHTML = 'Playing gentle chime. Drop <code class="bg-rose-50 px-1 rounded">subhanallah.mp3</code> in the same folder or pick an MP3 in <strong>Edit</strong>.';
+      audioHint.textContent = 'Playing a gentle chime for you ✨';
       startVisuals();
     }
 
     function stopFallbackChime() {
       clearInterval(chimeInterval);
       stopVisuals();
+    }
+
+    function startMusicFromBeginning() {
+      if (isPlaying) return;
+      isPlaying = true;
+      songAudio.currentTime = 0;
+      songAudio.play().then(() => {
+        usingFallback = false;
+        audioHint.textContent = 'Now playing “Subhanallah” 🎶';
+        startVisuals();
+      }).catch(() => {
+        isPlaying = false;
+        audioHint.textContent = 'Tap anywhere on the page to start our song 🎶';
+      });
     }
 
     function toggleMusic() {
@@ -1084,26 +1098,39 @@ Thank you for your patience across the time zones, for every laugh on late night
       }
     }
 
+    // Attempt autoplay on load, and unlock smoothly on the very first tap/click
+    window.addEventListener('load', () => {
+      createStars();
+      startMusicFromBeginning();
+    });
+    const unlockAudioOnFirstTap = () => {
+      if (!isPlaying) {
+        startMusicFromBeginning();
+      }
+      document.removeEventListener('click', unlockAudioOnFirstTap);
+      document.removeEventListener('touchstart', unlockAudioOnFirstTap);
+    };
+    document.addEventListener('click', unlockAudioOnFirstTap);
+    document.addEventListener('touchstart', unlockAudioOnFirstTap);
+
+    document.getElementById('vinyl-toggle-btn').addEventListener('click', toggleMusic);
+    document.getElementById('audio-status-btn').addEventListener('click', toggleMusic);
+
     songAudio.addEventListener('loadedmetadata', () => {
       totalTimeEl.textContent = formatTime(songAudio.duration);
     });
-
     songAudio.addEventListener('timeupdate', () => {
       if (!songAudio.duration) return;
       const pct = (songAudio.currentTime / songAudio.duration) * 100;
       progressBar.style.width = `${pct}%`;
       currentTimeEl.textContent = formatTime(songAudio.currentTime);
     });
-
     progressContainer.addEventListener('click', (e) => {
       if (!songAudio.duration) return;
       const rect = progressContainer.getBoundingClientRect();
-      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      songAudio.currentTime = ratio * songAudio.duration;
+      const pct = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      songAudio.currentTime = pct * songAudio.duration;
     });
-
-    document.getElementById('vinyl-toggle-btn').addEventListener('click', toggleMusic);
-    document.getElementById('audio-status-btn').addEventListener('click', toggleMusic);
 
     // ---------- 4. Wax-Sealed Love Letter ----------
     const envelopeWrapper = document.getElementById('envelope-wrapper');
@@ -1111,7 +1138,6 @@ Thank you for your patience across the time zones, for every laugh on late night
 
     function openEnvelope() {
       envelopeWrapper.classList.add('envelope-open');
-      spawnFloatingHeart();
       setTimeout(() => letterModal.classList.remove('hidden'), 360);
     }
 
@@ -1281,10 +1307,6 @@ Thank you for your patience across the time zones, for every laugh on late night
         copyAnswerToast.classList.remove('hidden');
       }
       document.body.removeChild(temp);
-    });
-
-    window.addEventListener('load', () => {
-      createStars();
     });
   </script>
 </body>
