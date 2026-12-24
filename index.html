@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You, Across the Miles ✨</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-letter: 'Cormorant Garamond', Georgia, serif;
+      --font-hand: 'Caveat', cursive;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: linear-gradient(180deg, #161b36 0%, #2b294f 16%, #5e476e 30%, #9b6c84 42%, #dfb0ab 54%, #f8e1dd 66%, #fff5f2 78%, #fffaf7 100%);
+      color: #4a333d;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-serif-title { font-family: var(--font-serif); }
+    .font-letter { font-family: var(--font-letter); }
+    .font-hand { font-family: var(--font-hand); }
+
+    /* Twinkling Stars */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+    .star {
+      position: absolute;
+      background: #fff7d6;
+      border-radius: 9999px;
+      box-shadow: 0 0 8px rgba(255, 244, 196, 0.9);
+      animation: twinkle var(--dur, 3s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Floating Lanterns */
+    @keyframes floatLantern {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, -2deg)); }
+      50% { transform: translateY(-14px) rotate(var(--rot-alt, 2deg)); }
+    }
+    .lantern-float {
+      animation: floatLantern var(--float-dur, 5.2s) ease-in-out infinite;
+      animation-delay: var(--float-delay, 0s);
+    }
+
+    @keyframes riseUp {
+      0% { transform: translateY(0) scale(0.85) rotate(-4deg); opacity: 0; }
+      12% { opacity: 1; }
+      85% { opacity: 0.95; }
+      100% { transform: translateY(-600px) scale(0.45) rotate(6deg); opacity: 0; }
+    }
+    .lantern-rising {
+      position: absolute;
+      bottom: -30px;
+      pointer-events: none;
+      animation: riseUp 8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+      z-index: 20;
+    }
+
+    .lantern-body {
+      background: linear-gradient(180deg, #ffb49a 0%, #ffd8b5 45%, #fff2c2 85%, #ffda7b 100%);
+      box-shadow: 0 0 28px rgba(255, 196, 128, 0.72), inset 0 -10px 18px rgba(255, 165, 92, 0.45);
+      border: 1.5px solid rgba(154, 88, 67, 0.25);
+      border-radius: 42% 42% 28% 28% / 55% 55% 22% 22%;
+      position: relative;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .lantern-body:hover {
+      box-shadow: 0 0 38px rgba(255, 214, 148, 0.95), inset 0 -10px 18px rgba(255, 165, 92, 0.5);
+    }
+    .lantern-body::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44%;
+      height: 8px;
+      background: #9f604d;
+      border-radius: 999px;
+      opacity: 0.75;
+    }
+
+    /* Polaroid Taped Cards */
+    .polaroid-card {
+      background: #fffdfb;
+      box-shadow: 0 12px 26px rgba(96, 52, 65, 0.13), 0 2px 6px rgba(0, 0, 0, 0.04);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .polaroid-card:hover {
+      transform: rotate(0deg) translateY(-8px) scale(1.02) !important;
+      box-shadow: 0 22px 38px rgba(96, 52, 65, 0.2), 0 6px 12px rgba(0, 0, 0, 0.06);
+      z-index: 10;
+    }
+    .washi-tape {
+      background: rgba(246, 224, 193, 0.8);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      backdrop-filter: blur(2px);
+    }
+
+    /* Spinning Vinyl */
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spin {
+      animation: spinVinyl 6.5s linear infinite;
+    }
+    .vinyl-paused {
+      animation-play-state: paused;
+    }
+
+    @keyframes noteFloat {
+      0% { transform: translate(0, 0) scale(0.7) rotate(-10deg); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translate(var(--nx, 18px), -68px) scale(1.15) rotate(16deg); opacity: 0; }
+    }
+    .music-note {
+      animation: noteFloat 2.3s ease-out infinite;
+    }
+
+    /* Wax-Sealed Envelope */
+    .envelope-container {
+      perspective: 1000px;
+    }
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s;
+      z-index: 3;
+    }
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
+    .letter-paper {
+      background-color: #fffbf2;
+      background-image: radial-gradient(rgba(182, 146, 122, 0.14) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+    .wax-seal {
+      background: radial-gradient(circle at 35% 35%, #e57a89 0%, #c64f61 65%, #993445 100%);
+      box-shadow: 0 4px 10px rgba(120, 32, 48, 0.45), inset 0 2px 4px rgba(255, 220, 225, 0.4);
+      transition: transform 0.4s ease, opacity 0.35s ease;
+    }
+    .envelope-open .wax-seal {
+      transform: scale(1.35) rotate(18deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Coupon Card Notch Style */
+    .voucher-card {
+      position: relative;
+      background: linear-gradient(135deg, #fffdf9 0%, #fff4ef 100%);
+      border: 1.5px dashed #e5b8bf;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .voucher-card:hover:not(.claimed) {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(145, 76, 94, 0.12);
+      border-color: #d98292;
+    }
+    .voucher-card.claimed {
+      opacity: 0.72;
+      border-style: solid;
+      border-color: #c7e0ce;
+      background: linear-gradient(135deg, #f8fcf9 0%, #eef7f0 100%);
+    }
+
+    /* Confetti / Hearts */
+    @keyframes confettiFall {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx, 40px), var(--dy, -120px)) rotate(var(--rot, 360deg)) scale(0.4); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      animation: confettiFall 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatHeart {
+      0% { transform: translateY(0) scale(0.7); opacity: 0; }
+      15% { opacity: 0.85; }
+      100% { transform: translateY(-130px) scale(1.1); opacity: 0; }
+    }
+    .heart-particle {
+      position: fixed;
+      pointer-events: none;
+      animation: floatHeart 3.4s ease-out forwards;
+      z-index: 40;
+    }
+
+    /* Soft Glow Button */
+    .glow-btn {
+      background: linear-gradient(135deg, #fff8eb 0%, #ffe8cf 100%);
+      box-shadow: 0 0 24px rgba(255, 224, 178, 0.75), 0 6px 16px rgba(84, 47, 64, 0.16);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .glow-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 0 34px rgba(255, 232, 185, 0.95), 0 10px 22px rgba(84, 47, 64, 0.2);
+    }
+
+    /* Pulse Heart Connector */
+    @keyframes pulseBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.22); }
+    }
+    .heart-beat {
+      animation: pulseBeat 1.8s ease-in-out infinite;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Step-by-step Story Transitions */
+    .story-step {
+      display: none;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .story-step.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-rose-200 selection:text-rose-900">
+
+  <!-- Hidden Native HTML5 Audio Element -->
+  <audio id="songAudio" src="subhanallah.mp3" preload="metadata" loop></audio>
+
+  <!-- Sticky Dual Time Zone Header -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-[#1a1e3c]/80 border-b border-white/10 shadow-sm text-amber-50">
+    <div class="max-w-4xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+      <!-- Live Dual Clock -->
+      <div class="flex items-center gap-2 sm:gap-3 text-[11px] sm:text-xs font-medium">
+        <div class="flex flex-col leading-tight">
+          <span class="text-amber-200/75 text-[10px] uppercase tracking-wider">NYC · EST</span>
+          <span id="clock-nyc" class="font-semibold tabular-nums">--:-- --</span>
+        </div>
+        <div class="flex items-center gap-1 text-rose-300 px-1">
+          <span class="hidden sm:inline-block w-5 border-t border-dashed border-rose-300/60"></span>
+          <span class="heart-beat inline-block text-sm">♥</span>
+          <span class="hidden sm:inline-block w-5 border-t border-dashed border-rose-300/60"></span>
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="text-amber-200/75 text-[10px] uppercase tracking-wider">Indore · IST</span>
+          <span id="clock-indore" class="font-semibold tabular-nums">--:-- --</span>
+        </div>
+      </div>
+
+      <!-- Header Personal Note -->
+      <p class="hidden md:block text-xs text-amber-100/85 font-medium tracking-wide">
+        Made by <span id="header-sender" class="text-rose-200 font-semibold">Kunj</span> for <span id="header-recipient" class="text-rose-200 font-semibold">My Favorite Person</span>
+      </p>
+
+      <!-- Discreet Edit Button -->
+      <button
+        id="open-customizer-btn"
+        class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-amber-50 text-xs font-medium transition border border-white/15"
+        title="Customize this page"
+        aria-label="Customize this page"
+      >
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"></path>
+        </svg>
+        <span>Edit</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 pb-20">
+
+    <!-- Step Progress Indicator -->
+    <nav id="story-progress" class="flex items-center justify-center gap-2 pt-5 pb-1" aria-label="Story progress">
+      <!-- Dots generated dynamically by JS -->
+    </nav>
+
+    <!-- 1. HERO SECTION: DREAMY TWILIGHT SKY & FLOATING LANTERNS -->
+    <section id="sky-section" data-step="0" class="story-step active relative pt-8 pb-12 sm:pt-12 sm:pb-16 text-center overflow-hidden">
+      <div id="stars-layer" class="absolute inset-0 pointer-events-none"></div>
+      <div id="rising-lanterns-layer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+      <div class="relative z-10">
+        <p class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium tracking-widest uppercase text-amber-200/90 mb-3">
+          <span>✦</span> 7,800 miles apart, always under the same sky <span>✦</span>
+        </p>
+
+        <h1 class="font-serif-title text-4xl sm:text-6xl font-semibold text-amber-50 leading-tight drop-shadow-md">
+          Make a Wish...<br />
+          <span class="italic text-amber-200">And Watch Our Year Rise</span>
+        </h1>
+
+        <p class="mt-4 max-w-xl mx-auto text-sm sm:text-base text-amber-100/85 leading-relaxed">
+          Tap any glowing lantern below to send a wish into our night sky, or write your own to watch it float away.
+        </p>
+
+        <!-- 3 Preset Floating Lanterns -->
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-5 items-center justify-items-center px-2">
+          <button type="button" class="lantern-float w-48 sm:w-full max-w-[200px] focus:outline-none" style="--rot: -3deg; --rot-alt: 2deg; --float-dur: 5.2s; --float-delay: 0s;" onclick="releaseLanternCopy(0)">
+            <div class="lantern-body px-4 py-6 text-center">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-amber-900/75 mb-1.5">Wish 1</p>
+              <p id="display-wish-0" class="text-xs sm:text-[13px] leading-snug font-medium text-[#5c362c]">
+                More late-night calls that turn into morning smiles in Indore &amp; NYC ✨
+              </p>
+            </div>
+          </button>
+
+          <button type="button" class="lantern-float w-52 sm:w-full max-w-[215px] sm:-mt-10 focus:outline-none" style="--rot: 2deg; --rot-alt: -2.5deg; --float-dur: 6s; --float-delay: 0.8s;" onclick="releaseLanternCopy(1)">
+            <div class="lantern-body px-4 py-7 text-center">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-amber-900/75 mb-1.5">Wish 2</p>
+              <p id="display-wish-1" class="text-xs sm:text-[13px] leading-snug font-medium text-[#5c362c]">
+                To finally closing the distance &amp; celebrating every milestone side by side ❤️
+              </p>
+            </div>
+          </button>
+
+          <button type="button" class="lantern-float w-48 sm:w-full max-w-[200px] focus:outline-none" style="--rot: 3deg; --rot-alt: -1.5deg; --float-dur: 5.6s; --float-delay: 1.5s;" onclick="releaseLanternCopy(2)">
+            <div class="lantern-body px-4 py-6 text-center">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-amber-900/75 mb-1.5">Wish 3</p>
+              <p id="display-wish-2" class="text-xs sm:text-[13px] leading-snug font-medium text-[#5c362c]">
+                More sunsets, spontaneous drives &amp; never running out of things to laugh about 💫
+              </p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Release Wish Controls -->
+        <div class="mt-12 flex flex-col items-center gap-3">
+          <button
+            id="release-wish-btn"
+            class="glow-btn inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold text-[#54323b] border border-amber-200"
+          >
+            <span>Tap to release a wish</span>
+            <span class="text-rose-500">❤️</span>
+          </button>
+
+          <form id="wish-form" class="hidden w-full max-w-md mt-2 flex items-center gap-2 bg-white/95 backdrop-blur-md p-1.5 rounded-full shadow-lg border border-amber-100">
+            <input
+              id="custom-wish-input"
+              type="text"
+              maxlength="80"
+              placeholder="Write your wish for us..."
+              class="flex-1 bg-transparent px-4 py-2 text-sm text-[#4a333d] placeholder:text-rose-300 focus:outline-none"
+            />
+            <button
+              type="submit"
+              class="px-5 py-2 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs font-semibold transition shrink-0"
+            >
+              Send ✨
+            </button>
+          </form>
+
+          <p id="wish-toast" class="text-xs text-amber-100 h-4 transition-opacity opacity-0">
+            Your wish is floating into the sky ✨
+          </p>
+        </div>
+
+        <div class="mt-10 flex justify-center">
+          <button type="button" onclick="goToStep(1)" class="px-7 py-3 rounded-full bg-white/15 hover:bg-white/25 text-amber-50 border border-white/25 text-sm font-semibold transition backdrop-blur-sm">
+            Open Next Chapter →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. OUR YEAR TIMELINE -->
+    <section id="timeline-section" data-step="1" class="story-step mt-4 mb-8 py-12 px-5 sm:px-8 rounded-3xl bg-[#fffdf9]/95 shadow-xl border border-rose-100">
+      <div class="text-center mb-12">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#B84A62] mb-2">Every Chapter So Far</p>
+        <h2 class="font-serif-title text-3xl sm:text-4xl font-semibold text-[#2C1E2E]">
+          Our Year Together
+        </h2>
+        <p class="text-sm text-[#5E4757] mt-2">From two different time zones to my favorite home</p>
+      </div>
+
+      <div class="relative max-w-2xl mx-auto">
+        <!-- Vertical Spine -->
+        <div class="absolute left-5 sm:left-1/2 top-2 bottom-2 w-0.5 bg-[#D48A9A] sm:-translate-x-1/2"></div>
+
+        <!-- Milestone 1 -->
+        <div class="relative flex flex-col sm:flex-row sm:justify-between items-start sm:items-center mb-10 pl-12 sm:pl-0">
+          <div class="sm:w-[45%] sm:text-right bg-[#FFFDF9] p-5 rounded-2xl border border-rose-100 shadow-md">
+            <span id="tl-date-0" class="inline-block px-2.5 py-0.5 rounded-full bg-[#B84A62] text-white text-[11px] font-semibold mb-2">July 2025</span>
+            <h3 id="tl-title-0" class="font-serif-title text-lg font-semibold text-[#2C1E2E]">Where It All Began</h3>
+            <p id="tl-desc-0" class="text-xs sm:text-sm text-[#4A3845] mt-1.5 leading-relaxed">
+              We first connected from miles away and started our journey. Two completely different time zones, endless chats, and the feeling that you are worth every mile.
+            </p>
+          </div>
+          <div class="absolute left-3.5 sm:left-1/2 sm:-translate-x-1/2 top-5 w-4 h-4 rounded-full bg-[#C88A3B] border-4 border-[#FFFDF9] shadow"></div>
+          <div class="hidden sm:block sm:w-[45%]"></div>
+        </div>
+
+        <!-- Milestone 2 -->
+        <div class="relative flex flex-col sm:flex-row-reverse sm:justify-between items-start sm:items-center mb-10 pl-12 sm:pl-0">
+          <div class="sm:w-[45%] sm:text-left bg-[#FFFDF9] p-5 rounded-2xl border border-rose-100 shadow-md">
+            <span id="tl-date-1" class="inline-block px-2.5 py-0.5 rounded-full bg-[#C88A3B] text-white text-[11px] font-semibold mb-2">January 2026</span>
+            <h3 id="tl-title-1" class="font-serif-title text-lg font-semibold text-[#2C1E2E]">Indore &amp; Shreenathji</h3>
+            <p id="tl-desc-1" class="text-xs sm:text-sm text-[#4A3845] mt-1.5 leading-relaxed">
+              We made it official in Indore and visited Shreenathji together. Seeking blessings, sharing quiet moments, and starting the year hand in hand.
+            </p>
+          </div>
+          <div class="absolute left-3.5 sm:left-1/2 sm:-translate-x-1/2 top-5 w-4 h-4 rounded-full bg-[#B84A62] border-4 border-[#FFFDF9] shadow"></div>
+          <div class="hidden sm:block sm:w-[45%]"></div>
+        </div>
+
+        <!-- Milestone 3 -->
+        <div class="relative flex flex-col sm:flex-row sm:justify-between items-start sm:items-center mb-10 pl-12 sm:pl-0">
+          <div class="sm:w-[45%] sm:text-right bg-[#FFFDF9] p-5 rounded-2xl border border-rose-100 shadow-md">
+            <span id="tl-date-2" class="inline-block px-2.5 py-0.5 rounded-full bg-[#B84A62] text-white text-[11px] font-semibold mb-2">August 2026</span>
+            <h3 id="tl-title-2" class="font-serif-title text-lg font-semibold text-[#2C1E2E]">Our Trip to Bali</h3>
+            <p id="tl-desc-2" class="text-xs sm:text-sm text-[#4A3845] mt-1.5 leading-relaxed">
+              Our unforgettable trip to Bali. Golden sunsets, ocean breezes, exploring together, and making every moment feel like a dream.
+            </p>
+          </div>
+          <div class="absolute left-3.5 sm:left-1/2 sm:-translate-x-1/2 top-5 w-4 h-4 rounded-full bg-[#C88A3B] border-4 border-[#FFFDF9] shadow"></div>
+          <div class="hidden sm:block sm:w-[45%]"></div>
+        </div>
+
+        <!-- Milestone 4 -->
+        <div class="relative flex flex-col sm:flex-row-reverse sm:justify-between items-start sm:items-center pl-12 sm:pl-0">
+          <div class="sm:w-[45%] sm:text-left bg-[#FFFDF9] p-5 rounded-2xl border border-rose-100 shadow-md">
+            <span id="tl-date-3" class="inline-block px-2.5 py-0.5 rounded-full bg-[#C88A3B] text-white text-[11px] font-semibold mb-2">2027 &amp; Beyond</span>
+            <h3 id="tl-title-3" class="font-serif-title text-lg font-semibold text-[#2C1E2E]">Our Next Chapter Together</h3>
+            <p id="tl-desc-3" class="text-xs sm:text-sm text-[#4A3845] mt-1.5 leading-relaxed">
+              Looking ahead to closer milestones, fewer countdowns, more real hugs, and all the new adventures waiting for us in 2027 and beyond.
+            </p>
+          </div>
+          <div class="absolute left-3.5 sm:left-1/2 sm:-translate-x-1/2 top-5 w-4 h-4 rounded-full bg-[#B84A62] border-4 border-[#FFFDF9] shadow"></div>
+          <div class="hidden sm:block sm:w-[45%]"></div>
+        </div>
+      </div>
+
+      <div class="mt-10 flex items-center justify-center gap-3">
+        <button type="button" onclick="goToStep(0)" class="px-5 py-2.5 rounded-full bg-rose-50 hover:bg-rose-100 text-[#6e4752] text-xs font-semibold transition">
+          ← Back
+        </button>
+        <button type="button" onclick="goToStep(2)" class="px-7 py-2.5 rounded-full bg-[#B84A62] hover:bg-[#a03d53] text-white text-sm font-semibold transition shadow-sm">
+          See Our Photos →
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. 4-PHOTO TAPED POLAROID GALLERY -->
+    <section id="gallery-section" data-step="2" class="story-step pt-10 pb-12">
+      <div class="text-center mb-12">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-rose-600 mb-2">Little Snapshots</p>
+        <h2 class="font-serif-title text-3xl sm:text-4xl font-semibold text-[#2C1E2E]">
+          Our Moments Together 📸
+        </h2>
+        <p class="text-sm text-[#5E4757] mt-2">Four frames I always want to keep close (add real photos anytime in Edit)</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-9 sm:gap-10 max-w-2xl mx-auto px-2">
+        <!-- Polaroid 1: January 2026, Indore -->
+        <article class="polaroid-card relative p-3 pb-5 rounded-sm" style="transform: rotate(-2deg);">
+          <div class="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-6 rounded-sm rotate-1"></div>
+          <div class="aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-rose-50">
+            <img id="display-photo-0" src="" alt="January 2026 Indore" class="hidden w-full h-full object-cover" />
+            <div id="fallback-photo-0" class="w-full h-full bg-gradient-to-br from-[#f8d7da] via-[#fce5cd] to-[#f4c2c2]">
+              <svg viewBox="0 0 320 240" class="w-full h-full">
+                <circle cx="80" cy="60" r="24" fill="#fff3b0" opacity="0.8"/>
+                <path d="M0 175 Q90 130 180 175 T320 165 L320 240 L0 240 Z" fill="#d99a9a" opacity="0.65"/>
+                <path d="M160 112 c-7 -10 -20 -4 -20 6 0 10 20 22 20 22 s20 -12 20 -22 c0 -10 -13 -16 -20 -6Z" fill="#e05a6d"/>
+                <text x="160" y="210" text-anchor="middle" fill="#6e3f47" font-family="Caveat, cursive" font-size="26">Indore, Jan 2026</text>
+              </svg>
+            </div>
+          </div>
+          <p class="text-[10px] font-semibold uppercase tracking-widest text-[#B84A62] text-center mt-3">January 2026 · Indore</p>
+          <p id="display-caption-0" class="font-hand text-2xl text-center text-[#2C1E2E] mt-0.5 leading-tight">Making it official in Indore ❤️</p>
+        </article>
+
+        <!-- Polaroid 2: January 2026, Shreenathji -->
+        <article class="polaroid-card relative p-3 pb-5 rounded-sm" style="transform: rotate(2.2deg);">
+          <div class="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-6 rounded-sm -rotate-2"></div>
+          <div class="aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-amber-50">
+            <img id="display-photo-1" src="" alt="January 2026 Shreenathji" class="hidden w-full h-full object-cover" />
+            <div id="fallback-photo-1" class="w-full h-full bg-gradient-to-b from-[#fce5b8] via-[#f6c28b] to-[#d9886a]">
+              <svg viewBox="0 0 320 240" class="w-full h-full">
+                <circle cx="160" cy="96" r="38" fill="#fff5d6" opacity="0.75"/>
+                <path d="M115 190 V135 L160 80 L205 135 V190 Z" fill="#fff4e0" stroke="#9e5a3c" stroke-width="2.5"/>
+                <path d="M145 190 V152 Q160 138 175 152 V190 Z" fill="#c86d51"/>
+                <path d="M160 64 V80" stroke="#9e5a3c" stroke-width="2.5"/>
+                <path d="M160 64 L182 72 L160 80 Z" fill="#e63946"/>
+                <rect x="0" y="190" width="320" height="50" fill="#a85d44" opacity="0.5"/>
+              </svg>
+            </div>
+          </div>
+          <p class="text-[10px] font-semibold uppercase tracking-widest text-[#C88A3B] text-center mt-3">January 2026 · Shreenathji</p>
+          <p id="display-caption-1" class="font-hand text-2xl text-center text-[#2C1E2E] mt-0.5 leading-tight">Peaceful visit &amp; blessings together 🙏✨</p>
+        </article>
+
+        <!-- Polaroid 3: August 2026, Bali -->
+        <article class="polaroid-card relative p-3 pb-5 rounded-sm" style="transform: rotate(-1.6deg);">
+          <div class="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-6 rounded-sm rotate-2"></div>
+          <div class="aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-sky-50">
+            <img id="display-photo-2" src="" alt="August 2026 Bali" class="hidden w-full h-full object-cover" />
+            <div id="fallback-photo-2" class="w-full h-full bg-gradient-to-b from-[#6d597a] via-[#d9847f] to-[#f4c095]">
+              <svg viewBox="0 0 320 240" class="w-full h-full">
+                <circle cx="160" cy="128" r="38" fill="#ffedd5" opacity="0.95"/>
+                <path d="M0 158 Q80 148 160 158 T320 158 L320 240 L0 240 Z" fill="#3a6ea5" opacity="0.85"/>
+                <path d="M0 182 Q110 172 210 182 T320 182 L320 240 L0 240 Z" fill="#2a527a"/>
+                <path d="M52 240 Q58 170 46 115" stroke="#2c1e2e" stroke-width="5" fill="none"/>
+                <path d="M46 115 Q20 100 10 122 M46 115 Q70 98 85 118 M46 115 Q38 88 22 92 M46 115 Q62 86 78 96" stroke="#2c1e2e" stroke-width="3.5" fill="none"/>
+              </svg>
+            </div>
+          </div>
+          <p class="text-[10px] font-semibold uppercase tracking-widest text-[#B84A62] text-center mt-3">August 2026 · Bali</p>
+          <p id="display-caption-2" class="font-hand text-2xl text-center text-[#2C1E2E] mt-0.5 leading-tight">Our first big trip, sunsets &amp; beaches 🌅</p>
+        </article>
+
+        <!-- Polaroid 4: August 2026, Bali -->
+        <article class="polaroid-card relative p-3 pb-5 rounded-sm" style="transform: rotate(2deg);">
+          <div class="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-6 rounded-sm -rotate-1"></div>
+          <div class="aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-emerald-50">
+            <img id="display-photo-3" src="" alt="August 2026 Bali" class="hidden w-full h-full object-cover" />
+            <div id="fallback-photo-3" class="w-full h-full bg-gradient-to-br from-[#a8dadc] via-[#e9f5db] to-[#f4e2d8]">
+              <svg viewBox="0 0 320 240" class="w-full h-full">
+                <circle cx="240" cy="62" r="24" fill="#fff3b0" opacity="0.9"/>
+                <path d="M0 150 Q90 110 180 150 T320 140 L320 240 L0 240 Z" fill="#52b788" opacity="0.75"/>
+                <path d="M0 175 Q110 140 220 178 T320 165 L320 240 L0 240 Z" fill="#2d6a4f" opacity="0.85"/>
+                <path d="M160 95 c-6 -8 -16 -3 -16 5 0 8 16 17 16 17 s16 -9 16 -17 c0 -8 -10 -13 -16 -5Z" fill="#e56b6f"/>
+                <text x="160" y="212" text-anchor="middle" fill="#fffdf9" font-family="Caveat, cursive" font-size="26">Bali felt unreal with you</text>
+              </svg>
+            </div>
+          </div>
+          <p class="text-[10px] font-semibold uppercase tracking-widest text-[#C88A3B] text-center mt-3">August 2026 · Bali</p>
+          <p id="display-caption-3" class="font-hand text-2xl text-center text-[#2C1E2E] mt-0.5 leading-tight">Making every moment feel unreal 🌴❤️</p>
+        </article>
+      </div>
+
+      <div class="mt-10 flex items-center justify-center gap-3">
+        <button type="button" onclick="goToStep(1)" class="px-5 py-2.5 rounded-full bg-white/80 hover:bg-white text-[#6e4752] text-xs font-semibold transition border border-rose-100">
+          ← Back
+        </button>
+        <button type="button" onclick="goToStep(3)" class="px-7 py-2.5 rounded-full bg-[#B84A62] hover:bg-[#a03d53] text-white text-sm font-semibold transition shadow-sm">
+          Our Song &amp; Letter →
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. SPINNING VINYL MUSIC PLAYER ('SUBHANALLAH') & 5. WAX-SEALED LOVE LETTER -->
+    <section id="music-letter-section" data-step="3" class="story-step pt-10 pb-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+              </svg>
+            </div>
+          </div>
+          <p class="text-[10px] font-semibold uppercase tracking-widest text-[#C88A3B] text-center mt-3">August 2026 · Bali</p>
+          <p id="display-caption-3" class="font-hand text-2xl text-center text-[#2C1E2E] mt-0.5 leading-tight">Making every moment feel unreal 🌴❤️</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. SPINNING VINYL MUSIC PLAYER ('SUBHANALLAH') & 5. WAX-SEALED LOVE LETTER -->
+    <section id="music-letter-section" class="reveal pt-10 pb-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+
+      <!-- Vinyl Record Player -->
+      <div class="bg-white/75 backdrop-blur-sm border border-rose-100 rounded-3xl p-6 sm:p-7 shadow-sm flex flex-col items-center justify-between text-center relative overflow-hidden">
+        <div id="music-notes-layer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-rose-400 mb-3">Our Song</p>
+
+        <!-- Vinyl Sleeve + Disc -->
+        <button
+          id="vinyl-toggle-btn"
+          class="group relative flex items-center justify-center my-2 focus:outline-none"
+          aria-label="Play or pause Subhanallah"
+        >
+          <div class="relative z-10 w-36 h-36 sm:w-40 sm:h-40 rounded-lg bg-gradient-to-br from-[#fff5e8] to-[#eed9c4] border border-[#d6bfa7] shadow-md flex flex-col items-center justify-center p-3">
+            <svg class="w-9 h-9 text-amber-700/60 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+            <span id="display-sleeve-names" class="font-hand text-2xl text-[#6e473b] leading-none">Kunj &amp; You</span>
+            <span class="text-[10px] tracking-widest uppercase text-amber-800/60 mt-1">YJHD</span>
+          </div>
+
+          <div
+            id="vinyl-disc"
+            class="vinyl-spin vinyl-paused -ml-14 w-32 h-32 sm:w-36 sm:h-36 rounded-full shadow-lg flex items-center justify-center border-4 border-[#2d272e] transition-transform duration-500 group-hover:translate-x-2"
+            style="background: repeating-radial-gradient(#1f1b20 0, #1f1b20 5px, #2b262c 6px, #2b262c 7px);"
+          >
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-rose-300 to-amber-200 flex items-center justify-center border-2 border-[#1f1b20]">
+              <div class="w-3 h-3 rounded-full bg-[#1f1b20]"></div>
+            </div>
+          </div>
+        </button>
+
+        <div class="mt-4 w-full">
+          <p id="display-song-title" class="font-serif-title font-semibold text-[#4f2f3a] text-lg">“Subhanallah”</p>
+          <p id="display-song-artist" class="text-xs text-[#8a636f] mt-0.5">Yeh Jawaani Hai Deewani</p>
+
+          <!-- Progress Bar -->
+          <div class="mt-4 w-full max-w-[260px] mx-auto">
+            <div id="progress-container" class="w-full h-1.5 bg-rose-100 rounded-full overflow-hidden cursor-pointer">
+              <div id="progress-bar" class="h-full w-0 bg-gradient-to-r from-rose-400 to-amber-400 rounded-full transition-all duration-150"></div>
+            </div>
+            <div class="flex justify-between text-[10px] text-[#8a636f] mt-1 tabular-nums">
+              <span id="current-time">0:00</span>
+              <span id="total-time">0:00</span>
+            </div>
+          </div>
+
+          <div class="mt-3 flex flex-col items-center gap-1.5">
+            <button
+              id="audio-status-btn"
+              class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs font-semibold transition shadow-sm"
+            >
+              <span id="play-icon">▶</span>
+              <span id="play-label">Play “Subhanallah”</span>
+            </button>
+            <p id="audio-hint" class="text-[11px] text-[#9c727e] leading-snug max-w-[260px]">
+              Drop <code class="bg-rose-50 px-1 rounded">subhanallah.mp3</code> next to this file, or pick an MP3 in <strong>Edit</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wax-Sealed Love Letter -->
+      <div class="bg-white/75 backdrop-blur-sm border border-rose-100 rounded-3xl p-6 sm:p-7 shadow-sm flex flex-col items-center justify-between text-center">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-rose-400 mb-3">A Letter For You</p>
+
+        <div id="envelope-wrapper" class="envelope-container w-full max-w-[300px] my-4 cursor-pointer" onclick="openEnvelope()">
+          <div class="relative w-full h-48 mx-auto rounded-xl bg-[#f3e3d3] border border-[#dec7b2] shadow-md overflow-hidden">
+            <div class="envelope-flap absolute top-0 left-0 w-full h-24 bg-[#e8d1bb]" style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+            <div class="absolute bottom-0 left-0 w-full h-28 bg-[#f7ebde]" style="clip-path: polygon(0 100%, 50% 35%, 100% 100%);"></div>
+            <div class="relative z-[1] flex flex-col items-center justify-start pt-5 px-4 h-full">
+              <p class="font-hand text-2xl text-[#6e473b]">To my favorite person in Indore...</p>
+            </div>
+            <div class="wax-seal absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-14 h-14 rounded-full flex items-center justify-center text-rose-100">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </div>
+          </div>
+          <p class="text-xs text-[#8a636f] mt-4">Tap the wax seal to break it &amp; read ✉️</p>
+        </div>
+
+        <p class="text-[11px] text-[#9c727e]">Written with all my heart from New York</p>
+      </div>
+      </div>
+
+      <div class="mt-10 flex items-center justify-center gap-3">
+        <button type="button" onclick="goToStep(2)" class="px-5 py-2.5 rounded-full bg-white/80 hover:bg-white text-[#6e4752] text-xs font-semibold transition border border-rose-100">
+          ← Back
+        </button>
+        <button type="button" onclick="goToStep(4)" class="px-7 py-2.5 rounded-full bg-[#B84A62] hover:bg-[#a03d53] text-white text-sm font-semibold transition shadow-sm">
+          Open Your Vouchers →
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. INTERACTIVE DATE VOUCHERS -->
+    <section id="vouchers-section" data-step="4" class="story-step pt-10 pb-14">
+      <div class="text-center mb-10">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-rose-500 mb-2">Redeem Anytime</p>
+        <h2 class="font-serif-title text-3xl sm:text-4xl font-semibold text-[#4f2f3a]">
+          Our Date Vouchers 🎟️
+        </h2>
+        <p class="text-sm text-[#7f5965] mt-2">Tap “Redeem” to claim a promise. No expiration date ever.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div id="voucher-0" class="voucher-card rounded-2xl p-5 flex items-center justify-between gap-4">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-rose-400">Voucher #01</p>
+            <h3 class="font-serif-title text-lg font-semibold text-[#4f2f3a]">Cozy Movie Night</h3>
+            <p class="text-xs text-[#7a5863] mt-1">You pick the film (yes, even YJHD again), snacks on me.</p>
+          </div>
+          <button onclick="redeemVoucher(0, event)" class="shrink-0 px-4 py-2 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs font-semibold transition">
+            Redeem
+          </button>
+        </div>
+
+        <div id="voucher-1" class="voucher-card rounded-2xl p-5 flex items-center justify-between gap-4">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-rose-400">Voucher #02</p>
+            <h3 class="font-serif-title text-lg font-semibold text-[#4f2f3a]">Homemade Pav Bhaji &amp; Chai</h3>
+            <p class="text-xs text-[#7a5863] mt-1">Cooked fresh for you the next time we’re in the same kitchen.</p>
+          </div>
+          <button onclick="redeemVoucher(1, event)" class="shrink-0 px-4 py-2 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs font-semibold transition">
+            Redeem
+          </button>
+        </div>
+
+        <div id="voucher-2" class="voucher-card rounded-2xl p-5 flex items-center justify-between gap-4">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-rose-400">Voucher #03</p>
+            <h3 class="font-serif-title text-lg font-semibold text-[#4f2f3a]">Spontaneous Long Drive</h3>
+            <p class="text-xs text-[#7a5863] mt-1">Windows down, your playlist on full volume, nowhere to rush.</p>
+          </div>
+          <button onclick="redeemVoucher(2, event)" class="shrink-0 px-4 py-2 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs font-semibold transition">
+            Redeem
+          </button>
+        </div>
+
+        <div id="voucher-3" class="voucher-card rounded-2xl p-5 flex items-center justify-between gap-4">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-rose-400">Voucher #04</p>
+            <h3 class="font-serif-title text-lg font-semibold text-[#4f2f3a]">2027 Getaway Trip</h3>
+            <p class="text-xs text-[#7a5863] mt-1">Anywhere you want to go together once the countdown hits zero.</p>
+          </div>
+          <button onclick="redeemVoucher(3, event)" class="shrink-0 px-4 py-2 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs font-semibold transition">
+            Redeem
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-10 flex items-center justify-center gap-3">
+        <button type="button" onclick="goToStep(3)" class="px-5 py-2.5 rounded-full bg-white/80 hover:bg-white text-[#6e4752] text-xs font-semibold transition border border-rose-100">
+          ← Back
+        </button>
+        <button type="button" onclick="goToStep(5)" class="px-7 py-2.5 rounded-full bg-[#B84A62] hover:bg-[#a03d53] text-white text-sm font-semibold transition shadow-sm">
+          One Quick Question →
+        </button>
+      </div>
+    </section>
+
+    <!-- 7. PLAYFUL INTERACTIVE QUESTION (RUNAWAY 'NO' BUTTON) -->
+    <section id="playful-section" data-step="5" class="story-step pt-8 pb-14">
+      <div class="relative overflow-hidden bg-gradient-to-br from-[#fff5f7] via-[#fffdf9] to-[#fff1e6] border border-rose-200/80 rounded-3xl p-8 sm:p-10 text-center shadow-md max-w-xl mx-auto">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-rose-500 mb-2">One Quick Question</p>
+        <h2 id="playful-question" class="font-serif-title text-2xl sm:text-3xl font-semibold text-[#2C1E2E] leading-snug">
+          Will you be my favorite person &amp; Valentine in 2027 too?
+        </h2>
+        <p id="playful-subtext" class="text-xs sm:text-sm text-[#6e525d] mt-2">
+          (Choose wisely… one of these buttons is a little shy 👀)
+        </p>
+
+        <!-- Interactive Button Arena -->
+        <div id="playful-arena" class="relative h-32 mt-6 flex items-center justify-center gap-4">
+          <button
+            id="yes-btn"
+            class="z-10 px-7 py-3 rounded-full bg-rose-500 hover:bg-rose-600 text-white font-semibold text-sm sm:text-base shadow-lg hover:scale-105 transition transform"
+          >
+            Yes, always! ❤️
+          </button>
+
+          <button
+            id="no-btn"
+            class="px-6 py-3 rounded-full bg-white hover:bg-rose-50 text-[#6e4752] border border-rose-200 font-semibold text-sm sm:text-base shadow transition-all duration-150"
+          >
+            No 🙈
+          </button>
+        </div>
+
+        <!-- Celebration Message (Hidden until 'Yes' is clicked) -->
+        <div id="playful-celebration" class="hidden mt-4 p-5 rounded-2xl bg-rose-50 border border-rose-200">
+          <p class="font-hand text-3xl text-rose-600">Yaaay! I knew you'd say yes! 🎉</p>
+          <p class="text-xs sm:text-sm text-[#5E4757] mt-1">
+            Official 2027 VIP status locked in forever. Counting down the days till our next hug ❤️
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-10 flex items-center justify-center gap-3">
+        <button type="button" onclick="goToStep(4)" class="px-5 py-2.5 rounded-full bg-white/80 hover:bg-white text-[#6e4752] text-xs font-semibold transition border border-rose-100">
+          ← Back
+        </button>
+        <button type="button" onclick="goToStep(6)" class="px-7 py-2.5 rounded-full bg-[#B84A62] hover:bg-[#a03d53] text-white text-sm font-semibold transition shadow-sm">
+          One Last Question →
+        </button>
+      </div>
+    </section>
+
+    <!-- 8. THOUGHTFUL QUESTION FOR HER (ANSWER & COPY TO SEND) -->
+    <section id="thoughtful-section" data-step="6" class="story-step pt-8 pb-14">
+      <div class="bg-white/85 backdrop-blur-sm border border-rose-200/80 rounded-3xl p-7 sm:p-9 max-w-xl mx-auto shadow-md text-center">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#C88A3B] mb-2">One Little Question</p>
+        <h2 class="font-serif-title text-2xl sm:text-3xl font-semibold text-[#2C1E2E] leading-snug">
+          Out of all of 2026, which small, random moment with me do you wish we could live again?
+        </h2>
+        <p class="text-xs sm:text-sm text-[#5E4757] mt-2.5 leading-relaxed">
+          Not the big trip or the special day. Just any simple, quiet second that made you smile. Tell me which one and why.
+        </p>
+
+        <form id="thoughtful-form" class="mt-6 space-y-3 text-left">
+          <textarea
+            id="thoughtful-answer-input"
+            rows="4"
+            placeholder="Take your time and write it here..."
+            class="w-full p-4 rounded-2xl border border-rose-200 bg-[#fffdfb] text-sm text-[#4a333d] placeholder:text-rose-300 focus:outline-none focus:ring-2 focus:ring-rose-200 resize-y"
+          ></textarea>
+          <button
+            type="submit"
+            class="w-full py-3 rounded-full bg-[#B84A62] hover:bg-[#a03d53] text-white font-semibold text-sm transition shadow-sm"
+          >
+            Save my answer ✨
+          </button>
+        </form>
+
+        <!-- Saved Answer Card -->
+        <div id="thoughtful-saved" class="hidden mt-5 p-5 rounded-2xl bg-[#fff8f0] border border-amber-200 text-left space-y-3">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#C88A3B]">Saved for Kunj ❤️</p>
+          <p id="thoughtful-saved-text" class="font-letter text-lg italic text-[#4e3431] leading-relaxed whitespace-pre-line"></p>
+          <div class="flex flex-wrap items-center gap-2 pt-2">
+            <button
+              type="button"
+              id="copy-answer-btn"
+              class="px-4 py-2 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs font-semibold transition"
+            >
+              Copy to send to Kunj 📋
+            </button>
+            <button
+              type="button"
+              id="edit-answer-btn"
+              class="px-4 py-2 rounded-full bg-white hover:bg-rose-50 text-[#6e4752] border border-rose-200 text-xs font-semibold transition"
+            >
+              Edit answer
+            </button>
+            <span id="copy-answer-toast" class="text-xs text-emerald-700 font-medium hidden">Copied! Paste it in our chat 💌</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 flex items-center justify-center gap-3">
+        <button type="button" onclick="goToStep(5)" class="px-5 py-2.5 rounded-full bg-white/80 hover:bg-white text-[#6e4752] text-xs font-semibold transition border border-rose-100">
+          ← Back
+        </button>
+        <button type="button" onclick="goToStep(7)" class="px-7 py-2.5 rounded-full bg-[#B84A62] hover:bg-[#a03d53] text-white text-sm font-semibold transition shadow-sm">
+          Final Note ❤️
+        </button>
+      </div>
+    </section>
+
+    <!-- Bottom Personal Footer -->
+    <footer data-step="7" class="story-step mt-8 bg-gradient-to-r from-[#fff8ec] via-[#fff1f2] to-[#fff8ec] border border-amber-100 rounded-3xl p-7 sm:p-9 text-center shadow-sm">
+      <p class="font-serif-title text-xl sm:text-2xl text-[#4f2f3a] leading-relaxed">
+        You are my favorite part of every single day. ❤️
+      </p>
+      <p id="display-footer-note" class="text-sm text-[#7f5965] mt-2">
+        Happy almost one year anniversary &amp; here’s to 2027 together!
+      </p>
+      <p class="font-hand text-2xl text-rose-500 mt-4">
+        Made with all my love, <span id="footer-sender">Kunj</span>
+      </p>
+      <div class="mt-7 flex items-center justify-center gap-3">
+        <button type="button" onclick="goToStep(6)" class="px-5 py-2 rounded-full bg-white hover:bg-rose-50 text-[#6e4752] border border-rose-200 text-xs font-semibold transition">
+          ← Back
+        </button>
+        <button type="button" onclick="goToStep(0)" class="px-6 py-2 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs font-semibold transition">
+          Replay From Start ↻
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Opened Love Letter Modal -->
+  <div id="letter-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2e1e26]/60 backdrop-blur-sm">
+    <div class="letter-paper relative w-full max-w-xl max-h-[85vh] overflow-y-auto rounded-2xl border border-[#e3d2bd] shadow-2xl p-7 sm:p-10 text-[#4d3430]">
+      <button
+        id="close-letter-btn"
+        class="sticky top-0 float-right w-8 h-8 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-500 flex items-center justify-center transition"
+        aria-label="Close letter"
+      >✕</button>
+
+      <p class="font-hand text-3xl text-rose-500 mb-4">
+        Dearest <span id="letter-recipient">My Favorite Person</span>,
+      </p>
+
+      <p id="display-letter-body" class="font-letter text-lg sm:text-xl leading-relaxed whitespace-pre-line text-[#4e3431]">
+Even with thousands of miles and the big time difference between New York and Indore, you have somehow become the closest person to my heart.
+
+I still think about how easily everything clicked in July 2025. Getting to make it official with you in Indore and visiting Shreenathji together in January 2026 felt like the start of the best chapter of my life. And our trip to Bali in August? Every sunset and laugh with you felt completely unreal.
+
+Thank you for your patience across the time zones, for every laugh on late night calls, and for choosing me every single day. As we step closer to our one year anniversary and into 2027, I promise to keep showing up for you, surprising you, and counting down the days until there is no more distance between us.
+      </p>
+
+      <div class="mt-7 text-right">
+        <p class="font-hand text-2xl text-[#6e473b]">
+          Always &amp; forever yours,<br />
+          <span id="letter-sender" class="text-3xl text-rose-500">Kunj</span> ❤️
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Customization Drawer -->
+  <div id="customizer-overlay" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex justify-end">
+    <aside class="w-full max-w-md bg-[#fffaf8] h-full shadow-2xl flex flex-col border-l border-rose-100">
+      <div class="px-5 py-4 border-b border-rose-100 flex items-center justify-between bg-white">
+        <div>
+          <h3 class="font-serif-title text-lg font-semibold text-[#4f2f3a]">Customize Your Surprise</h3>
+          <p class="text-xs text-[#8a636f]">All edits update live right in the browser</p>
+        </div>
+        <button id="close-customizer-btn" class="w-8 h-8 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-500 flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 space-y-5 text-sm">
+        <!-- Names & Footer -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-[#75515c] mb-1">Your Name</label>
+            <input id="input-sender" type="text" value="Kunj" class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-rose-200" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-[#75515c] mb-1">Her Name</label>
+            <input id="input-recipient" type="text" value="My Favorite Person" class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-rose-200" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-[#75515c] mb-1">Footer Note</label>
+          <input id="input-footer" type="text" value="Happy almost one year anniversary & here’s to 2027 together!" class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-rose-200" />
+        </div>
+
+        <hr class="border-rose-100" />
+
+        <!-- Audio File Upload / URL -->
+        <div class="bg-rose-50/70 p-3.5 rounded-2xl border border-rose-100 space-y-2.5">
+          <p class="text-xs font-semibold text-rose-700">Song Audio (“Subhanallah”)</p>
+          <div>
+            <label class="block text-[11px] text-[#75515c] mb-1">Upload local MP3 to test now</label>
+            <input id="input-audio-file" type="file" accept="audio/*" class="w-full text-xs text-[#6e4752] file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-rose-500 file:text-white hover:file:bg-rose-600" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-[#75515c] mb-1">Or paste direct MP3 URL</label>
+            <input id="input-audio-url" type="url" placeholder="https://.../subhanallah.mp3" class="w-full px-3 py-1.5 rounded-xl border border-rose-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-rose-200" />
+          </div>
+        </div>
+
+        <hr class="border-rose-100" />
+
+        <!-- Wishes -->
+        <div class="space-y-2.5">
+          <p class="text-xs font-semibold text-[#54343e]">Lantern Wishes</p>
+          <input id="input-wish-0" type="text" value="More late-night calls that turn into morning smiles in Indore & NYC ✨" class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-rose-200" />
+          <input id="input-wish-1" type="text" value="To finally closing the distance & celebrating every milestone side by side ❤️" class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-rose-200" />
+          <input id="input-wish-2" type="text" value="More sunsets, spontaneous drives & never running out of things to laugh about 💫" class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-rose-200" />
+        </div>
+
+        <hr class="border-rose-100" />
+
+        <!-- 4 Polaroid Photos -->
+        <div class="space-y-3" id="photo-inputs-container">
+          <p class="text-xs font-semibold text-[#54343e]">Polaroid Captions &amp; Photo URLs (4 Photos)</p>
+        </div>
+
+        <hr class="border-rose-100" />
+
+        <!-- Letter Text -->
+        <div>
+          <label class="block text-xs font-semibold text-[#54343e] mb-1.5">Love Letter Body</label>
+          <textarea id="input-letter" rows="6" class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-white text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-rose-200 resize-y">Even with thousands of miles and the big time difference between New York and Indore, you have somehow become the closest person to my heart.
+
+I still think about how easily everything clicked in July 2025. Getting to make it official with you in Indore and visiting Shreenathji together in January 2026 felt like the start of the best chapter of my life. And our trip to Bali in August? Every sunset and laugh with you felt completely unreal.
+
+Thank you for your patience across the time zones, for every laugh on late night calls, and for choosing me every single day. As we step closer to our one year anniversary and into 2027, I promise to keep showing up for you, surprising you, and counting down the days until there is no more distance between us.</textarea>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-rose-100 bg-white">
+        <button id="done-customizer-btn" class="w-full py-2.5 rounded-full bg-rose-500 hover:bg-rose-600 text-white font-semibold text-sm transition shadow-sm">
+          Save &amp; View Page
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // ---------- 1. Live Dual Time Zone Clock (NYC & Indore) ----------
+    function updateClocks() {
+      const now = new Date();
+      const nycFmt = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/New_York',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+      });
+      const indoreFmt = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Kolkata',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+      });
+      document.getElementById('clock-nyc').textContent = nycFmt.format(now);
+      document.getElementById('clock-indore').textContent = indoreFmt.format(now);
+    }
+    updateClocks();
+    setInterval(updateClocks, 15000);
+
+    // ---------- 2. Stars & Floating Sky Lanterns ----------
+    function createStars() {
+      const container = document.getElementById('stars-layer');
+      for (let i = 0; i < 48; i++) {
+        const star = document.createElement('span');
+        star.className = 'star';
+        const size = Math.random() * 2.5 + 1.2;
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.left = `${Math.random() * 100}%`;
+        star.style.top = `${Math.random() * 88}%`;
+        star.style.setProperty('--dur', `${2.2 + Math.random() * 3.5}s`);
+        star.style.setProperty('--delay', `${Math.random() * 3}s`);
+        container.appendChild(star);
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function spawnRisingLantern(text) {
+      const layer = document.getElementById('rising-lanterns-layer');
+      const el = document.createElement('div');
+      el.className = 'lantern-rising flex flex-col items-center';
+      el.style.left = `${10 + Math.random() * 74}%`;
+      el.innerHTML = `
+        <div class="lantern-body px-3 py-3.5 max-w-[150px] text-center">
+          <p class="text-[11px] font-medium text-[#5c362c] leading-tight">${escapeHtml(text)}</p>
+        </div>
+      `;
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), 8100);
+      spawnFloatingHeart();
+    }
+
+    function releaseLanternCopy(index) {
+      const text = document.getElementById(`display-wish-${index}`).textContent.trim();
+      spawnRisingLantern(text);
+      showWishToast('Wish sent floating up! ✨');
+    }
+
+    function showWishToast(msg) {
+      const toast = document.getElementById('wish-toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      clearTimeout(window.__wishToastTimer);
+      window.__wishToastTimer = setTimeout(() => toast.classList.add('opacity-0'), 2800);
+    }
+
+    const releaseBtn = document.getElementById('release-wish-btn');
+    const wishForm = document.getElementById('wish-form');
+    const wishInput = document.getElementById('custom-wish-input');
+
+    releaseBtn.addEventListener('click', () => {
+      wishForm.classList.toggle('hidden');
+      if (!wishForm.classList.contains('hidden')) wishInput.focus();
+    });
+
+    wishForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = wishInput.value.trim() || 'Always us, across every mile ❤️';
+      spawnRisingLantern(val);
+      wishInput.value = '';
+      showWishToast('Your wish is floating into the sky ✨');
+    });
+
+    function spawnFloatingHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart-particle text-rose-400 text-lg';
+      heart.style.left = `${20 + Math.random() * 60}%`;
+      heart.style.bottom = '18%';
+      heart.textContent = ['❤️', '💗', '💖', '✨'][Math.floor(Math.random() * 4)];
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 3500);
+    }
+
+    // ---------- 3. Spinning Vinyl Music Player (Real MP3 + Chime Fallback) ----------
+    const songAudio = document.getElementById('songAudio');
+    const vinylDisc = document.getElementById('vinyl-disc');
+    const playIcon = document.getElementById('play-icon');
+    const playLabel = document.getElementById('play-label');
+    const audioHint = document.getElementById('audio-hint');
+    const progressBar = document.getElementById('progress-bar');
+    const progressContainer = document.getElementById('progress-container');
+    const currentTimeEl = document.getElementById('current-time');
+    const totalTimeEl = document.getElementById('total-time');
+    const notesLayer = document.getElementById('music-notes-layer');
+
+    let isPlaying = false;
+    let usingFallback = false;
+    let audioCtx = null;
+    let chimeInterval = null;
+    let noteInterval = null;
+    const chimeNotes = [523.25, 659.25, 783.99, 987.77, 659.25, 587.33, 698.46, 880.0];
+    let chimeIdx = 0;
+
+    function formatTime(secs) {
+      if (!secs || isNaN(secs)) return '0:00';
+      const m = Math.floor(secs / 60);
+      const s = Math.floor(secs % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function spawnMusicNote() {
+      const note = document.createElement('span');
+      note.className = 'music-note absolute text-rose-400/80 font-bold text-lg select-none';
+      note.textContent = Math.random() > 0.5 ? '♪' : '♫';
+      note.style.left = `${45 + Math.random() * 25}%`;
+      note.style.top = '48%';
+      note.style.setProperty('--nx', `${-20 + Math.random() * 55}px`);
+      notesLayer.appendChild(note);
+      setTimeout(() => note.remove(), 2300);
+    }
+
+    function playChimeNote(freq) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 1.85);
+    }
+
+    function startVisuals() {
+      vinylDisc.classList.remove('vinyl-paused');
+      playIcon.textContent = '⏸';
+      playLabel.textContent = usingFallback ? 'Pause gentle chime' : 'Pause “Subhanallah”';
+      spawnMusicNote();
+      noteInterval = setInterval(spawnMusicNote, 750);
+    }
+
+    function stopVisuals() {
+      vinylDisc.classList.add('vinyl-paused');
+      playIcon.textContent = '▶';
+      playLabel.textContent = 'Play “Subhanallah”';
+      clearInterval(noteInterval);
+    }
+
+    function startFallbackChime() {
+      usingFallback = true;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx && AudioContextClass) audioCtx = new AudioContextClass();
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+
+      playChimeNote(chimeNotes[chimeIdx++ % chimeNotes.length]);
+      chimeInterval = setInterval(() => {
+        playChimeNote(chimeNotes[chimeIdx++ % chimeNotes.length]);
+      }, 950);
+      audioHint.innerHTML = 'Playing gentle chime. Drop <code class="bg-rose-50 px-1 rounded">subhanallah.mp3</code> in the same folder or pick an MP3 in <strong>Edit</strong>.';
+      startVisuals();
+    }
+
+    function stopFallbackChime() {
+      clearInterval(chimeInterval);
+      stopVisuals();
+    }
+
+    function toggleMusic() {
+      if (!isPlaying) {
+        isPlaying = true;
+        songAudio.play().then(() => {
+          usingFallback = false;
+          audioHint.textContent = 'Playing real track synced to vinyl 🎶';
+          startVisuals();
+        }).catch(() => {
+          startFallbackChime();
+        });
+      } else {
+        isPlaying = false;
+        songAudio.pause();
+        stopFallbackChime();
+      }
+    }
+
+    songAudio.addEventListener('loadedmetadata', () => {
+      totalTimeEl.textContent = formatTime(songAudio.duration);
+    });
+
+    songAudio.addEventListener('timeupdate', () => {
+      if (!songAudio.duration) return;
+      const pct = (songAudio.currentTime / songAudio.duration) * 100;
+      progressBar.style.width = `${pct}%`;
+      currentTimeEl.textContent = formatTime(songAudio.currentTime);
+    });
+
+    progressContainer.addEventListener('click', (e) => {
+      if (!songAudio.duration) return;
+      const rect = progressContainer.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      songAudio.currentTime = ratio * songAudio.duration;
+    });
+
+    document.getElementById('vinyl-toggle-btn').addEventListener('click', toggleMusic);
+    document.getElementById('audio-status-btn').addEventListener('click', toggleMusic);
+
+    // ---------- 4. Wax-Sealed Love Letter ----------
+    const envelopeWrapper = document.getElementById('envelope-wrapper');
+    const letterModal = document.getElementById('letter-modal');
+
+    function openEnvelope() {
+      envelopeWrapper.classList.add('envelope-open');
+      spawnFloatingHeart();
+      setTimeout(() => letterModal.classList.remove('hidden'), 360);
+    }
+
+    function closeLetterModal() {
+      letterModal.classList.add('hidden');
+      envelopeWrapper.classList.remove('envelope-open');
+    }
+
+    document.getElementById('close-letter-btn').addEventListener('click', closeLetterModal);
+    letterModal.addEventListener('click', (e) => {
+      if (e.target === letterModal) closeLetterModal();
+    });
+
+    // ---------- 5. Date Vouchers + Confetti ----------
+    function triggerConfetti(x, y) {
+      const colors = ['#f43f5e', '#fb7185', '#fbbf24', '#fde047', '#f9a8d4', '#a7f3d0'];
+      for (let i = 0; i < 24; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece rounded-sm';
+        piece.style.width = `${6 + Math.random() * 6}px`;
+        piece.style.height = `${6 + Math.random() * 6}px`;
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.left = `${x}px`;
+        piece.style.top = `${y}px`;
+        piece.style.setProperty('--dx', `${(Math.random() - 0.5) * 240}px`);
+        piece.style.setProperty('--dy', `${-60 - Math.random() * 140}px`);
+        piece.style.setProperty('--rot', `${(Math.random() - 0.5) * 720}deg`);
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 1450);
+      }
+    }
+
+    function redeemVoucher(idx, event) {
+      const card = document.getElementById(`voucher-${idx}`);
+      if (card.classList.contains('claimed')) return;
+      card.classList.add('claimed');
+      const btn = event.currentTarget;
+      btn.textContent = 'Claimed ✓';
+      btn.className = 'shrink-0 px-4 py-2 rounded-full bg-emerald-600 text-white text-xs font-semibold cursor-default';
+      const rect = btn.getBoundingClientRect();
+      triggerConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      spawnFloatingHeart();
+    }
+
+    // ---------- 6. Customization Drawer ----------
+    const overlay = document.getElementById('customizer-overlay');
+    document.getElementById('open-customizer-btn').addEventListener('click', () => overlay.classList.remove('hidden'));
+    document.getElementById('close-customizer-btn').addEventListener('click', () => overlay.classList.add('hidden'));
+    document.getElementById('done-customizer-btn').addEventListener('click', () => overlay.classList.add('hidden'));
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.add('hidden'); });
+
+    function syncNames() {
+      const sender = document.getElementById('input-sender').value.trim() || 'Kunj';
+      const recipient = document.getElementById('input-recipient').value.trim() || 'My Favorite Person';
+      document.getElementById('header-sender').textContent = sender;
+      document.getElementById('header-recipient').textContent = recipient;
+      document.getElementById('footer-sender').textContent = sender;
+      document.getElementById('letter-sender').textContent = sender;
+      document.getElementById('letter-recipient').textContent = recipient;
+      document.getElementById('display-sleeve-names').textContent = `${sender} & ${recipient === 'My Favorite Person' ? 'You' : recipient}`;
+    }
+    document.getElementById('input-sender').addEventListener('input', syncNames);
+    document.getElementById('input-recipient').addEventListener('input', syncNames);
+
+    document.getElementById('input-footer').addEventListener('input', (e) => {
+      document.getElementById('display-footer-note').textContent = e.target.value;
+    });
+    document.getElementById('input-letter').addEventListener('input', (e) => {
+      document.getElementById('display-letter-body').textContent = e.target.value;
+    });
+    [0, 1, 2].forEach((i) => {
+      document.getElementById(`input-wish-${i}`).addEventListener('input', (e) => {
+        document.getElementById(`display-wish-${i}`).textContent = e.target.value;
+      });
+    });
+
+    // Generate 4 Polaroid Edit Controls dynamically
+    const defaultCaptions = [
+      'Making it official in Indore ❤️',
+      'Peaceful visit & blessings together 🙏✨',
+      'Our first big trip, sunsets & beaches 🌅',
+      'Making every moment feel unreal 🌴❤️'
+    ];
+    const photoLabels = [
+      'Photo 1 (Jan 2026 · Indore)',
+      'Photo 2 (Jan 2026 · Shreenathji)',
+      'Photo 3 (Aug 2026 · Bali)',
+      'Photo 4 (Aug 2026 · Bali)'
+    ];
+    const photoInputsContainer = document.getElementById('photo-inputs-container');
+    defaultCaptions.forEach((cap, idx) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'space-y-1';
+      wrap.innerHTML = `
+        <label class="block text-[11px] font-medium text-[#75515c]">${photoLabels[idx]}</label>
+        <input id="input-cap-${idx}" type="text" value="${cap}" class="w-full px-3 py-1.5 rounded-xl border border-rose-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-rose-200" />
+        <input id="input-url-${idx}" type="url" placeholder="https://... (optional)" class="w-full px-3 py-1.5 rounded-xl border border-rose-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-rose-200" />
+      `;
+      photoInputsContainer.appendChild(wrap);
+
+      document.getElementById(`input-cap-${idx}`).addEventListener('input', (e) => {
+        document.getElementById(`display-caption-${idx}`).textContent = e.target.value;
+      });
+      document.getElementById(`input-url-${idx}`).addEventListener('input', (e) => {
+        const url = e.target.value.trim();
+        const img = document.getElementById(`display-photo-${idx}`);
+        const fb = document.getElementById(`fallback-photo-${idx}`);
+        if (url) {
+          img.src = url;
+          img.classList.remove('hidden');
+          fb.classList.add('hidden');
+          img.onerror = () => { img.classList.add('hidden'); fb.classList.remove('hidden'); };
+        } else {
+          img.classList.add('hidden');
+          fb.classList.remove('hidden');
+        }
+      });
+    });
+
+    // Local MP3 File Upload / Custom URL
+    document.getElementById('input-audio-file').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const objUrl = URL.createObjectURL(file);
+      songAudio.src = objUrl;
+      songAudio.load();
+      audioHint.textContent = `Loaded: ${file.name}. Tap the vinyl to play!`;
+      if (isPlaying) {
+        stopFallbackChime();
+        songAudio.play().then(() => { usingFallback = false; startVisuals(); }).catch(() => {});
+      }
+    });
+
+    document.getElementById('input-audio-url').addEventListener('input', (e) => {
+      const url = e.target.value.trim();
+      if (!url) return;
+      songAudio.src = url;
+      songAudio.load();
+      audioHint.textContent = 'Custom audio URL loaded. Tap vinyl to play!';
+    });
+
+    // ---------- 7. Step-by-Step Story Navigation ----------
+    const storySteps = Array.from(document.querySelectorAll('.story-step'));
+    const progressNav = document.getElementById('story-progress');
+    let currentStep = 0;
+
+    storySteps.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', `Go to step ${idx + 1}`);
+      dot.className = 'h-2 rounded-full transition-all duration-300 ' + (idx === 0 ? 'w-7 bg-amber-200' : 'w-2 bg-white/35 hover:bg-white/60');
+      dot.addEventListener('click', () => goToStep(idx));
+      progressNav.appendChild(dot);
+    });
+
+    function goToStep(stepIndex) {
+      if (stepIndex < 0 || stepIndex >= storySteps.length) return;
+      currentStep = stepIndex;
+      storySteps.forEach((el, idx) => {
+        el.classList.toggle('active', idx === currentStep);
+      });
+      Array.from(progressNav.children).forEach((dot, idx) => {
+        dot.className = 'h-2 rounded-full transition-all duration-300 ' + (idx === currentStep ? 'w-7 bg-amber-200' : 'w-2 bg-white/35 hover:bg-white/60');
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---------- 8. Playful Runaway 'No' Button ----------
+    const playfulArena = document.getElementById('playful-arena');
+    const yesBtn = document.getElementById('yes-btn');
+    const noBtn = document.getElementById('no-btn');
+    const playfulSubtext = document.getElementById('playful-subtext');
+    const playfulCelebration = document.getElementById('playful-celebration');
+
+    const playfulMessages = [
+      'Nice try! That button is broken 😄',
+      'Oops, too slow! Try again?',
+      'Are you suuure? Think about Bali 🌅',
+      'Still chasing No? Just click Yes ❤️',
+      'Okay, I moved it somewhere safer!'
+    ];
+    let dodgeCount = 0;
+
+    function dodgeNoButton(e) {
+      if (e) e.preventDefault();
+      const arenaRect = playfulArena.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = Math.max(10, arenaRect.width - btnRect.width - 12);
+      const maxY = Math.max(10, arenaRect.height - btnRect.height - 12);
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = `${randomX}px`;
+      noBtn.style.top = `${randomY}px`;
+
+      playfulSubtext.textContent = playfulMessages[dodgeCount % playfulMessages.length];
+      dodgeCount++;
+
+      // Gently grow the Yes button each time she tries No
+      const scale = Math.min(1.38, 1 + dodgeCount * 0.06);
+      yesBtn.style.transform = `scale(${scale})`;
+    }
+
+    noBtn.addEventListener('mouseenter', dodgeNoButton);
+    noBtn.addEventListener('click', dodgeNoButton);
+    noBtn.addEventListener('touchstart', dodgeNoButton, { passive: false });
+
+    yesBtn.addEventListener('click', (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      triggerConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      for (let i = 0; i < 6; i++) {
+        setTimeout(spawnFloatingHeart, i * 160);
+      }
+      playfulArena.classList.add('hidden');
+      playfulSubtext.textContent = 'Best answer ever ✨';
+      playfulCelebration.classList.remove('hidden');
+    });
+
+    // ---------- 9. Thoughtful Question (Save & Copy Answer) ----------
+    const thoughtfulForm = document.getElementById('thoughtful-form');
+    const thoughtfulInput = document.getElementById('thoughtful-answer-input');
+    const thoughtfulSaved = document.getElementById('thoughtful-saved');
+    const thoughtfulSavedText = document.getElementById('thoughtful-saved-text');
+    const copyAnswerBtn = document.getElementById('copy-answer-btn');
+    const editAnswerBtn = document.getElementById('edit-answer-btn');
+    const copyAnswerToast = document.getElementById('copy-answer-toast');
+
+    thoughtfulForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = thoughtfulInput.value.trim();
+      if (!val) {
+        thoughtfulInput.focus();
+        return;
+      }
+      thoughtfulSavedText.textContent = `“${val}”`;
+      thoughtfulForm.classList.add('hidden');
+      thoughtfulSaved.classList.remove('hidden');
+      copyAnswerToast.classList.add('hidden');
+      spawnFloatingHeart();
+    });
+
+    editAnswerBtn.addEventListener('click', () => {
+      thoughtfulSaved.classList.add('hidden');
+      thoughtfulForm.classList.remove('hidden');
+      thoughtfulInput.focus();
+    });
+
+    copyAnswerBtn.addEventListener('click', () => {
+      const textToCopy = `My answer to your question: "${thoughtfulInput.value.trim()}"`;
+      const temp = document.createElement('textarea');
+      temp.value = textToCopy;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        copyAnswerToast.classList.remove('hidden');
+      } catch (err) {
+        copyAnswerToast.textContent = 'Select & copy the text above 💌';
+        copyAnswerToast.classList.remove('hidden');
+      }
+      document.body.removeChild(temp);
+    });
+
+    window.addEventListener('load', () => {
+      createStars();
+    });
+  </script>
+</body>
+</html>
