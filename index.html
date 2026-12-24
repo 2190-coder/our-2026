@@ -255,7 +255,7 @@
 <body class="antialiased selection:bg-rose-200 selection:text-rose-900">
 
   <!-- Hidden Native HTML5 Audio Element -->
-  <audio id="songAudio" src="subhanallah.mp3" preload="metadata" loop></audio>
+  <audio id="songAudio" src="subhanallah.mp3" preload="auto" loop></audio>
 
   <!-- Sticky Dual Time Zone Header -->
   <header class="sticky top-0 z-30 backdrop-blur-md bg-[#1a1e3c]/80 border-b border-white/10 shadow-sm text-amber-50">
@@ -371,7 +371,7 @@
         </div>
 
         <div class="mt-10 flex justify-center">
-          <button type="button" onclick="goToStep(1)" class="px-7 py-3 rounded-full bg-white/15 hover:bg-white/25 text-amber-50 border border-white/25 text-sm font-semibold transition backdrop-blur-sm">
+          <button type="button" onclick="goToStep(1)" class="px-8 py-3.5 rounded-full bg-[#B84A62] hover:bg-[#a03d53] text-white border border-rose-200/40 text-sm sm:text-base font-semibold transition shadow-lg hover:scale-105">
             Open Next Chapter →
           </button>
         </div>
@@ -465,12 +465,12 @@
         <p class="text-sm text-amber-100/90 mt-2">Four frames I always want to keep close</p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-9 sm:gap-10 max-w-2xl mx-auto px-2">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-9 max-w-2xl mx-auto px-2">
         <!-- Polaroid 1: January 2026, Indore -->
-        <article class="polaroid-card relative p-3 pb-5 rounded-sm" style="transform: rotate(-2deg);">
+        <article class="polaroid-card relative p-3 pb-5 rounded-sm w-full max-w-[300px] mx-auto" style="transform: rotate(-2deg);">
           <div class="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-6 rounded-sm rotate-1"></div>
-          <div class="aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-rose-50">
-            <img id="display-photo-0" src="indore.jpg" alt="January 2026 Indore" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); document.getElementById('fallback-photo-0').classList.remove('hidden');" />
+          <div class="aspect-[4/5] w-full overflow-hidden rounded-[2px] bg-rose-50">
+            <img id="display-photo-0" src="indore.jpg" alt="January 2026 Indore" class="w-full h-full object-cover object-center" onerror="this.classList.add('hidden'); document.getElementById('fallback-photo-0').classList.remove('hidden');" />
             <div id="fallback-photo-0" class="hidden w-full h-full bg-gradient-to-br from-[#f8d7da] via-[#fce5cd] to-[#f4c2c2]">
               <svg viewBox="0 0 320 240" class="w-full h-full">
                 <circle cx="80" cy="60" r="24" fill="#fff3b0" opacity="0.8"/>
@@ -485,10 +485,10 @@
         </article>
 
         <!-- Polaroid 2: January 2026, Shreenathji -->
-        <article class="polaroid-card relative p-3 pb-5 rounded-sm" style="transform: rotate(2.2deg);">
+        <article class="polaroid-card relative p-3 pb-5 rounded-sm w-full max-w-[300px] mx-auto" style="transform: rotate(2.2deg);">
           <div class="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-6 rounded-sm -rotate-2"></div>
-          <div class="aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-amber-50">
-            <img id="display-photo-1" src="shreenathji.jpg" alt="January 2026 Shreenathji" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); document.getElementById('fallback-photo-1').classList.remove('hidden');" />
+          <div class="aspect-[4/5] w-full overflow-hidden rounded-[2px] bg-amber-50">
+            <img id="display-photo-1" src="shreenathji.jpg" alt="January 2026 Shreenathji" class="w-full h-full object-cover object-center" onerror="this.classList.add('hidden'); document.getElementById('fallback-photo-1').classList.remove('hidden');" />
             <div id="fallback-photo-1" class="hidden w-full h-full bg-gradient-to-b from-[#fce5b8] via-[#f6c28b] to-[#d9886a]">
               <svg viewBox="0 0 320 240" class="w-full h-full">
                 <circle cx="160" cy="96" r="38" fill="#fff5d6" opacity="0.75"/>
@@ -505,10 +505,10 @@
         </article>
 
         <!-- Polaroid 3: August 2026, Bali -->
-        <article class="polaroid-card relative p-3 pb-5 rounded-sm" style="transform: rotate(-1.6deg);">
+        <article class="polaroid-card relative p-3 pb-5 rounded-sm w-full max-w-[300px] mx-auto" style="transform: rotate(-1.6deg);">
           <div class="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-6 rounded-sm rotate-2"></div>
-          <div class="aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-sky-50">
-            <img id="display-photo-2" src="bali1.jpg" alt="August 2026 Bali" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); document.getElementById('fallback-photo-2').classList.remove('hidden');" />
+          <div class="aspect-[4/5] w-full overflow-hidden rounded-[2px] bg-sky-50">
+            <img id="display-photo-2" src="bali1.jpg" alt="August 2026 Bali" class="w-full h-full object-cover object-center" onerror="this.classList.add('hidden'); document.getElementById('fallback-photo-2').classList.remove('hidden');" />
             <div id="fallback-photo-2" class="hidden w-full h-full bg-gradient-to-b from-[#6d597a] via-[#d9847f] to-[#f4c095]">
               <svg viewBox="0 0 320 240" class="w-full h-full">
                 <circle cx="160" cy="128" r="38" fill="#ffedd5" opacity="0.95"/>
@@ -524,10 +524,10 @@
         </article>
 
         <!-- Polaroid 4: August 2026, Bali -->
-        <article class="polaroid-card relative p-3 pb-5 rounded-sm" style="transform: rotate(2deg);">
+        <article class="polaroid-card relative p-3 pb-5 rounded-sm w-full max-w-[300px] mx-auto" style="transform: rotate(2deg);">
           <div class="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-6 rounded-sm -rotate-1"></div>
-          <div class="aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-emerald-50">
-            <img id="display-photo-3" src="bali2.jpg" alt="August 2026 Bali" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); document.getElementById('fallback-photo-3').classList.remove('hidden');" />
+          <div class="aspect-[4/5] w-full overflow-hidden rounded-[2px] bg-emerald-50">
+            <img id="display-photo-3" src="bali2.jpg" alt="August 2026 Bali" class="w-full h-full object-cover object-center" onerror="this.classList.add('hidden'); document.getElementById('fallback-photo-3').classList.remove('hidden');" />
             <div id="fallback-photo-3" class="hidden w-full h-full bg-gradient-to-br from-[#a8dadc] via-[#e9f5db] to-[#f4e2d8]">
               <svg viewBox="0 0 320 240" class="w-full h-full">
                 <circle cx="240" cy="62" r="24" fill="#fff3b0" opacity="0.9"/>
@@ -1071,14 +1071,42 @@ Thank you for your patience across the time zones, for every laugh on late night
       if (isPlaying) return;
       isPlaying = true;
       songAudio.currentTime = 0;
-      songAudio.play().then(() => {
-        usingFallback = false;
-        audioHint.textContent = 'Now playing “Subhanallah” 🎶';
-        startVisuals();
-      }).catch(() => {
+      const playPromise = songAudio.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          usingFallback = false;
+          audioHint.textContent = 'Now playing “Subhanallah” 🎶';
+          startVisuals();
+        }).catch(() => {
+          isPlaying = false;
+          audioHint.textContent = 'Tap Play to start “Subhanallah” 🎶';
+        });
+      }
+    }
+
+    function toggleMusic() {
+      if (!isPlaying) {
+        isPlaying = true;
+        const playPromise = songAudio.play();
+        if (playPromise !== undefined) {
+          playPromise.then(() => {
+            usingFallback = false;
+            audioHint.textContent = 'Playing “Subhanallah” 🎶';
+            startVisuals();
+          }).catch(() => {
+            startFallbackChime();
+          });
+        }
+      } else {
         isPlaying = false;
-        audioHint.textContent = 'Tap anywhere on the page to start our song 🎶';
-      });
+        songAudio.pause();
+        stopFallbackChime();
+      }
+    }
+
+    songAudio.addEventListener('error', () => {
+      audioHint.textContent = 'Could not load subhanallah.mp3 (check exact filename on GitHub).';
+    });
     }
 
     function toggleMusic() {
