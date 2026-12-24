@@ -1038,6 +1038,7 @@ Thank you for your patience across the time zones, for every laugh on late night
       playIcon.textContent = '⏸';
       playLabel.textContent = usingFallback ? 'Pause gentle chime' : 'Pause “Subhanallah”';
       spawnMusicNote();
+      clearInterval(noteInterval);
       noteInterval = setInterval(spawnMusicNote, 750);
     }
 
@@ -1067,21 +1068,17 @@ Thank you for your patience across the time zones, for every laugh on late night
       stopVisuals();
     }
 
-    function startMusicFromBeginning() {
-      if (isPlaying) return;
+    // Starts the song. Must be called from inside a real tap/click/key press.
+    function startMusic() {
+      if (!songAudio.paused) return; // already playing or starting
       isPlaying = true;
-      songAudio.currentTime = 0;
-      const playPromise = songAudio.play();
-      if (playPromise !== undefined) {
-        playPromise.then(() => {
-          usingFallback = false;
-          audioHint.textContent = 'Now playing “Subhanallah” 🎶';
-          startVisuals();
-        }).catch(() => {
-          isPlaying = false;
-          audioHint.textContent = 'Tap Play to start “Subhanallah” 🎶';
-        });
-      }
+      songAudio.play().then(() => {
+        usingFallback = false;
+        audioHint.textContent = 'Now playing “Subhanallah” 🎶';
+        startVisuals();
+      }).catch(() => {
+        isPlaying = false; // blocked: the next tap will try again
+      });
     }
 
     function toggleMusic() {
@@ -1108,20 +1105,22 @@ Thank you for your patience across the time zones, for every laugh on late night
       audioHint.textContent = 'Could not load subhanallah.mp3 (check exact filename on GitHub).';
     });
 
-    // Attempt autoplay on load, and unlock smoothly on the very first tap/click
-    window.addEventListener('load', () => {
-      createStars();
-      startMusicFromBeginning();
-    });
-    const unlockAudioOnFirstTap = () => {
-      if (!isPlaying) {
-        startMusicFromBeginning();
-      }
-      document.removeEventListener('click', unlockAudioOnFirstTap);
-      document.removeEventListener('touchstart', unlockAudioOnFirstTap);
-    };
-    document.addEventListener('click', unlockAudioOnFirstTap);
-    document.addEventListener('touchstart', unlockAudioOnFirstTap);
+    window.addEventListener('load', createStars);
+
+    // Start the song on the very first tap anywhere on the page.
+    // 'touchend' is used because browsers do not allow sound from 'touchstart'.
+    const firstTapEvents = ['touchend', 'click', 'keydown'];
+    function onFirstTap(e) {
+      // The player's own buttons already handle play/pause
+      if (e.target.closest && e.target.closest('#vinyl-toggle-btn, #audio-status-btn')) return;
+      startMusic();
+    }
+    firstTapEvents.forEach((evt) => document.addEventListener(evt, onFirstTap));
+
+    // Stop listening only once the song is really playing, so a later pause stays paused
+    songAudio.addEventListener('playing', () => {
+      firstTapEvents.forEach((evt) => document.removeEventListener(evt, onFirstTap));
+    }, { once: true });
 
     document.getElementById('vinyl-toggle-btn').addEventListener('click', toggleMusic);
     document.getElementById('audio-status-btn').addEventListener('click', toggleMusic);
