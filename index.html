@@ -281,20 +281,6 @@
       <p class="hidden md:block text-xs text-amber-100/85 font-medium tracking-wide">
         Made by <span id="header-sender" class="text-rose-200 font-semibold">Kunj</span> for <span id="header-recipient" class="text-rose-200 font-semibold">My Favorite Person</span>
       </p>
-
-      <!-- Discreet Edit Button -->
-      <button
-        id="open-customizer-btn"
-        class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-amber-50 text-xs font-medium transition border border-white/15"
-        title="Customize this page"
-        aria-label="Customize this page"
-      >
-        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 20h9"></path>
-          <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"></path>
-        </svg>
-        <span>Edit</span>
-      </button>
     </div>
   </header>
 
@@ -472,11 +458,11 @@
     <!-- 3. 4-PHOTO TAPED POLAROID GALLERY -->
     <section id="gallery-section" data-step="2" class="story-step pt-10 pb-12">
       <div class="text-center mb-12">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-rose-600 mb-2">Little Snapshots</p>
-        <h2 class="font-serif-title text-3xl sm:text-4xl font-semibold text-[#2C1E2E]">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-amber-200 mb-2">Little Snapshots</p>
+        <h2 class="font-serif-title text-3xl sm:text-4xl font-semibold text-amber-50 drop-shadow-sm">
           Our Moments Together 📸
         </h2>
-        <p class="text-sm text-[#5E4757] mt-2">Four frames I always want to keep close (add real photos anytime in Edit)</p>
+        <p class="text-sm text-amber-100/90 mt-2">Four frames I always want to keep close</p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-9 sm:gap-10 max-w-2xl mx-auto px-2">
@@ -671,11 +657,11 @@
     <!-- 6. INTERACTIVE DATE VOUCHERS -->
     <section id="vouchers-section" data-step="4" class="story-step pt-10 pb-14">
       <div class="text-center mb-10">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-rose-500 mb-2">Redeem Anytime</p>
-        <h2 class="font-serif-title text-3xl sm:text-4xl font-semibold text-[#4f2f3a]">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-amber-200 mb-2">Redeem Anytime</p>
+        <h2 class="font-serif-title text-3xl sm:text-4xl font-semibold text-amber-50 drop-shadow-sm">
           Our Date Vouchers 🎟️
         </h2>
-        <p class="text-sm text-[#7f5965] mt-2">Tap “Redeem” to claim a promise. No expiration date ever.</p>
+        <p class="text-sm text-amber-100/90 mt-2">Tap “Redeem” to claim a promise. No expiration date ever.</p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -891,88 +877,6 @@ Thank you for your patience across the time zones, for every laugh on late night
         </p>
       </div>
     </div>
-  </div>
-
-  <!-- Slide-Over Customization Drawer -->
-  <div id="customizer-overlay" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex justify-end">
-    <aside class="w-full max-w-md bg-[#fffaf8] h-full shadow-2xl flex flex-col border-l border-rose-100">
-      <div class="px-5 py-4 border-b border-rose-100 flex items-center justify-between bg-white">
-        <div>
-          <h3 class="font-serif-title text-lg font-semibold text-[#4f2f3a]">Customize Your Surprise</h3>
-          <p class="text-xs text-[#8a636f]">All edits update live right in the browser</p>
-        </div>
-        <button id="close-customizer-btn" class="w-8 h-8 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-500 flex items-center justify-center">✕</button>
-      </div>
-
-      <div class="flex-1 overflow-y-auto p-5 space-y-5 text-sm">
-        <!-- Names & Footer -->
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-medium text-[#75515c] mb-1">Your Name</label>
-            <input id="input-sender" type="text" value="Kunj" class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-rose-200" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-[#75515c] mb-1">Her Name</label>
-            <input id="input-recipient" type="text" value="My Favorite Person" class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-rose-200" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-[#75515c] mb-1">Footer Note</label>
-          <input id="input-footer" type="text" value="Happy almost one year anniversary & here’s to 2027 together!" class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-rose-200" />
-        </div>
-
-        <hr class="border-rose-100" />
-
-        <!-- Audio File Upload / URL -->
-        <div class="bg-rose-50/70 p-3.5 rounded-2xl border border-rose-100 space-y-2.5">
-          <p class="text-xs font-semibold text-rose-700">Song Audio (“Subhanallah”)</p>
-          <div>
-            <label class="block text-[11px] text-[#75515c] mb-1">Upload local MP3 to test now</label>
-            <input id="input-audio-file" type="file" accept="audio/*" class="w-full text-xs text-[#6e4752] file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-rose-500 file:text-white hover:file:bg-rose-600" />
-          </div>
-          <div>
-            <label class="block text-[11px] text-[#75515c] mb-1">Or paste direct MP3 URL</label>
-            <input id="input-audio-url" type="url" placeholder="https://.../subhanallah.mp3" class="w-full px-3 py-1.5 rounded-xl border border-rose-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-rose-200" />
-          </div>
-        </div>
-
-        <hr class="border-rose-100" />
-
-        <!-- Wishes -->
-        <div class="space-y-2.5">
-          <p class="text-xs font-semibold text-[#54343e]">Lantern Wishes</p>
-          <input id="input-wish-0" type="text" value="More late-night calls that turn into morning smiles in Indore & NYC ✨" class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-rose-200" />
-          <input id="input-wish-1" type="text" value="To finally closing the distance & celebrating every milestone side by side ❤️" class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-rose-200" />
-          <input id="input-wish-2" type="text" value="More sunsets, spontaneous drives & never running out of things to laugh about 💫" class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-rose-200" />
-        </div>
-
-        <hr class="border-rose-100" />
-
-        <!-- 4 Polaroid Photos -->
-        <div class="space-y-3" id="photo-inputs-container">
-          <p class="text-xs font-semibold text-[#54343e]">Polaroid Captions &amp; Photo URLs (4 Photos)</p>
-        </div>
-
-        <hr class="border-rose-100" />
-
-        <!-- Letter Text -->
-        <div>
-          <label class="block text-xs font-semibold text-[#54343e] mb-1.5">Love Letter Body</label>
-          <textarea id="input-letter" rows="6" class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-white text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-rose-200 resize-y">Even with thousands of miles and the big time difference between New York and Indore, you have somehow become the closest person to my heart.
-
-I still think about how easily everything clicked in July 2025. Getting to make it official with you in Indore and visiting Shreenathji together in January 2026 felt like the start of the best chapter of my life. And our trip to Bali in August? Every sunset and laugh with you felt completely unreal.
-
-Thank you for your patience across the time zones, for every laugh on late night calls, and for choosing me every single day. As we step closer to our one year anniversary and into 2027, I promise to keep showing up for you, surprising you, and counting down the days until there is no more distance between us.</textarea>
-        </div>
-      </div>
-
-      <div class="p-4 border-t border-rose-100 bg-white">
-        <button id="done-customizer-btn" class="w-full py-2.5 rounded-full bg-rose-500 hover:bg-rose-600 text-white font-semibold text-sm transition shadow-sm">
-          Save &amp; View Page
-        </button>
-      </div>
-    </aside>
   </div>
 
   <script>
@@ -1252,104 +1156,7 @@ Thank you for your patience across the time zones, for every laugh on late night
       spawnFloatingHeart();
     }
 
-    // ---------- 6. Customization Drawer ----------
-    const overlay = document.getElementById('customizer-overlay');
-    document.getElementById('open-customizer-btn').addEventListener('click', () => overlay.classList.remove('hidden'));
-    document.getElementById('close-customizer-btn').addEventListener('click', () => overlay.classList.add('hidden'));
-    document.getElementById('done-customizer-btn').addEventListener('click', () => overlay.classList.add('hidden'));
-    overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.add('hidden'); });
-
-    function syncNames() {
-      const sender = document.getElementById('input-sender').value.trim() || 'Kunj';
-      const recipient = document.getElementById('input-recipient').value.trim() || 'My Favorite Person';
-      document.getElementById('header-sender').textContent = sender;
-      document.getElementById('header-recipient').textContent = recipient;
-      document.getElementById('footer-sender').textContent = sender;
-      document.getElementById('letter-sender').textContent = sender;
-      document.getElementById('letter-recipient').textContent = recipient;
-      document.getElementById('display-sleeve-names').textContent = `${sender} & ${recipient === 'My Favorite Person' ? 'You' : recipient}`;
-    }
-    document.getElementById('input-sender').addEventListener('input', syncNames);
-    document.getElementById('input-recipient').addEventListener('input', syncNames);
-
-    document.getElementById('input-footer').addEventListener('input', (e) => {
-      document.getElementById('display-footer-note').textContent = e.target.value;
-    });
-    document.getElementById('input-letter').addEventListener('input', (e) => {
-      document.getElementById('display-letter-body').textContent = e.target.value;
-    });
-    [0, 1, 2].forEach((i) => {
-      document.getElementById(`input-wish-${i}`).addEventListener('input', (e) => {
-        document.getElementById(`display-wish-${i}`).textContent = e.target.value;
-      });
-    });
-
-    // Generate 4 Polaroid Edit Controls dynamically
-    const defaultCaptions = [
-      'Making it official in Indore ❤️',
-      'Peaceful visit & blessings together 🙏✨',
-      'Our first big trip, sunsets & beaches 🌅',
-      'Making every moment feel unreal 🌴❤️'
-    ];
-    const photoLabels = [
-      'Photo 1 (Jan 2026 · Indore)',
-      'Photo 2 (Jan 2026 · Shreenathji)',
-      'Photo 3 (Aug 2026 · Bali)',
-      'Photo 4 (Aug 2026 · Bali)'
-    ];
-    const photoInputsContainer = document.getElementById('photo-inputs-container');
-    defaultCaptions.forEach((cap, idx) => {
-      const wrap = document.createElement('div');
-      wrap.className = 'space-y-1';
-      wrap.innerHTML = `
-        <label class="block text-[11px] font-medium text-[#75515c]">${photoLabels[idx]}</label>
-        <input id="input-cap-${idx}" type="text" value="${cap}" class="w-full px-3 py-1.5 rounded-xl border border-rose-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-rose-200" />
-        <input id="input-url-${idx}" type="url" placeholder="https://... (optional)" class="w-full px-3 py-1.5 rounded-xl border border-rose-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-rose-200" />
-      `;
-      photoInputsContainer.appendChild(wrap);
-
-      document.getElementById(`input-cap-${idx}`).addEventListener('input', (e) => {
-        document.getElementById(`display-caption-${idx}`).textContent = e.target.value;
-      });
-      document.getElementById(`input-url-${idx}`).addEventListener('input', (e) => {
-        const url = e.target.value.trim();
-        const img = document.getElementById(`display-photo-${idx}`);
-        const fb = document.getElementById(`fallback-photo-${idx}`);
-        if (url) {
-          img.src = url;
-          img.classList.remove('hidden');
-          fb.classList.add('hidden');
-          img.onerror = () => { img.classList.add('hidden'); fb.classList.remove('hidden'); };
-        } else {
-          img.classList.add('hidden');
-          fb.classList.remove('hidden');
-        }
-      });
-    });
-
-    // Local MP3 File Upload / Custom URL
-    document.getElementById('input-audio-file').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const objUrl = URL.createObjectURL(file);
-      songAudio.src = objUrl;
-      songAudio.load();
-      audioHint.textContent = `Loaded: ${file.name}. Tap the vinyl to play!`;
-      if (isPlaying) {
-        stopFallbackChime();
-        songAudio.play().then(() => { usingFallback = false; startVisuals(); }).catch(() => {});
-      }
-    });
-
-    document.getElementById('input-audio-url').addEventListener('input', (e) => {
-      const url = e.target.value.trim();
-      if (!url) return;
-      songAudio.src = url;
-      songAudio.load();
-      audioHint.textContent = 'Custom audio URL loaded. Tap vinyl to play!';
-    });
-
-    // ---------- 7. Step-by-Step Story Navigation ----------
+    // ---------- 6. Step-by-Step Story Navigation ----------
     const storySteps = Array.from(document.querySelectorAll('.story-step'));
     const progressNav = document.getElementById('story-progress');
     let currentStep = 0;
