@@ -1107,24 +1107,6 @@ Thank you for your patience across the time zones, for every laugh on late night
     songAudio.addEventListener('error', () => {
       audioHint.textContent = 'Could not load subhanallah.mp3 (check exact filename on GitHub).';
     });
-    }
-
-    function toggleMusic() {
-      if (!isPlaying) {
-        isPlaying = true;
-        songAudio.play().then(() => {
-          usingFallback = false;
-          audioHint.textContent = 'Playing real track synced to vinyl 🎶';
-          startVisuals();
-        }).catch(() => {
-          startFallbackChime();
-        });
-      } else {
-        isPlaying = false;
-        songAudio.pause();
-        stopFallbackChime();
-      }
-    }
 
     // Attempt autoplay on load, and unlock smoothly on the very first tap/click
     window.addEventListener('load', () => {
